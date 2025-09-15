@@ -1,0 +1,19 @@
+{% for per in group.permissions %}
+                                <li class="tree-item">
+                                    <div class="tree-content no-children">
+                                        <div class="checkbox-wrapper">
+                                            {% for pre_g in group.role_group %}
+                                                {% if per.id == pre_g.permission_id_id %} 
+                                                    <input type="checkbox" checked class="custom-checkbox" name="permission_id_{{group.group_id}}" id="{{group.group_id}}" value="{{per.id}}" data-parent="{{group.group_id}}">
+                                                {% else %}
+                                                    <input type="checkbox"class="custom-checkbox" name="permission_id_{{group.group_id}}" id="{{group.group_id}}" value="{{per.id}}" data-parent="{{group.group_id}}">
+                                                {% endif %}
+                                                <!-- <h2>{{ pre_g.permission_id_id }}</h2>
+                                                <h2>{{per.id}}</h2> -->
+                                            {% endfor %}
+                                            <!-- <input type="checkbox" class="custom-checkbox" name="permission_id_{{group.group_id}}" id="{{group.group_id}}" value="{{per.id}}" data-parent="{{group.group_id}}"> -->
+                                        </div>
+                                        <label class="permission-label" for="system-config">➕ {{per.display_name_permission}} </label>
+                                    </div>
+                                </li>
+                                {% endfor %}

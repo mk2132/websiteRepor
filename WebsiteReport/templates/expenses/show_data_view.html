@@ -1,0 +1,118 @@
+{% extends "admin_create.html" %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static "css/admin_create_users.css" %}">
+<link rel="stylesheet" href="{% static "css/admin.css" %}">
+<link rel="stylesheet" href="{% static "css/show_data.css" %}">
+{% endblock%}
+{% block content %}
+<main>
+    <div class="containers" id="containers">
+
+    {% if show_data_select == 'data_user' %}
+    <div class="filter-section">
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="nameFilter">Tìm theo tên:</label>
+                    <input type="text" id="nameFilter" class="filter-input" placeholder="Nhập tên cần tìm...">
+                </div>
+                <div class="filter-group">
+                    <label for="departmentFilter">Phòng ban:</label>
+                    <select id="departmentFilter" class="filter-input">
+                        <option value="">Tất cả phòng ban</option>
+                        {%  for pd in list_phong_doi %}
+                            <option value="{{pd.ten_phong_doi}}">{{pd.ten_phong_doi}}</option>
+                        {% endfor %}
+                        
+                        {% comment %} <option value="Marketing">Marketing</option>
+                        <option value="Sales">Sales</option>
+                        <option value="HR">HR</option>
+                        <option value="Finance">Finance</option> {% endcomment %}
+                    </select>
+                </div>
+                {% comment %} <div class="filter-group">
+                    <label for="statusFilter">Trạng thái:</label>
+                    <select id="statusFilter" class="filter-input">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="active">Hoạt động</option>
+                        <option value="inactive">Không hoạt động</option>
+                        <option value="pending">Chờ duyệt</option>
+                    </select>
+                </div> {% endcomment %}
+                {% comment %} <div class="filter-group">
+                    <label for="ageFilter">Tuổi tối thiểu:</label>
+                    <input type="number" id="ageFilter" class="filter-input" placeholder="Nhập tuổi..." min="18" max="70">
+                </div> {% endcomment %}
+            </div>
+            <div class="filter-actions">
+                <button class="btn btn-primary" onclick="applyFilters()">🔍 Lọc dữ liệu</button>
+                <button class="btn btn-secondary" onclick="clearFilters()">🔄 Xóa bộ lọc</button>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <div class="stats">
+                <div class="stats-item">
+                    <div class="stats-number" id="totalRecords">0</div>
+                    <div class="stats-label">Tổng số bản ghi</div>
+                </div>
+                <div class="stats-item">
+                    <div class="stats-number" id="filteredRecords">0</div>
+                    <div class="stats-label">Sau lọc</div>
+                </div>
+                <div class="stats-item">
+                    <div class="stats-number" id="currentPage">1</div>
+                    <div class="stats-label">Trang hiện tại</div>
+                </div>
+                <div class="stats-item">
+                    <div class="stats-number" id="totalPages">1</div>
+                    <div class="stats-label">Tổng số trang</div>
+                </div>
+            </div>
+            <form id="userForm" method="post">
+            {% csrf_token %}
+            <div class="table-container">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên đăng nhập</th>
+                            <th>Email</th>
+                            <th>Họ tên</th>
+                            <th>Phòng ban</th>
+                            <th>Ngày tạo</th>
+                            <th>Người tạo</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+        </form>
+            {% comment %} <div class="pagination" id="pagination"></div> {% endcomment %}
+        </div>
+
+            {% comment %} <div class="pagination" id="pagination"></div> {% endcomment %}
+        </div>
+    {% endif %}
+    
+
+    </div>
+</main>
+
+
+{% endblock %}
+{% block js %}
+    <script>
+    // Lấy URL hiện tại
+    const url = new URL(window.location.href);
+
+    // Sử dụng URLSearchParams để lấy giá trị của tham số 'data'
+    console.log(window.data_user)
+    const list_users = {{data_user|safe}};
+
+</script>
+<script src="{% static "js/show_data.js" %}"></script>
+{% endblock %}

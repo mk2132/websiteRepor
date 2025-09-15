@@ -1,0 +1,52 @@
+    <!-- 
+    Online HTML, CSS and JavaScript editor to run code online.
+    -->
+{% load static %}
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static "css/login.css" %}" />
+    <title>Trang đăng nhập</title>
+    </head>
+
+    <body>
+    <div class="container">
+        <div class="logo">
+        <img src="{% static "img/logo.png" %}" />
+        </div>
+        <h3>TIÊU ĐỀ</h3>
+        <form id="loginFrom" method ="post" action= {% url 'login' %} >
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="username">Tên đăng nhập</label>
+            <input type="text" id="username" name="username" placeholder="Nhập vào tên đăng nhập" required />
+        </div>
+        <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input type="password" id="password" name="password" placeholder="Nhập vào mật khẩu" required />
+        </div>
+    
+        <button type="submit">Đăng nhập</button>
+        <div class="message" id="errorMessage"></div>
+        </form>
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li style="list-style: none; color:#FE8484; font-weight:600 " {% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    </body>
+
+    <script>
+    // Ngăn quay lại trang cũ sau khi đăng xuất
+    if (window.history.replaceState) {
+        window.history.replaceState(null, null, window.location.href);
+    }
+    </script>
+
+    </html>

@@ -1,0 +1,146 @@
+{% extends "admin_create.html" %}
+{% load static %}
+{% load i18n %}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/phan_quyen_user.css" %}">
+<link rel="stylesheet" href="{% static "css/view_tree.css" %}">
+<link rel="stylesheet" href="{% static "css/admin.css" %}">
+<link rel="stylesheet" href="{% static "css/admin_create_users.css" %}">
+<link rel="stylesheet" href="{% static "css/search.css" %}">
+{% endblock %}
+{% block content %}
+<main>
+    <div class="containers">
+    {% if test_role %}
+        <div class="right">
+            <h2 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Phân quyền chức năng</h2>
+            {% include "partials/info_user_login.html" %}
+        </div>
+        <div class="form-container">
+            <form id="permissionForm" method="post" href={% url 'phan_quyen_permission' %}>
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create_role_per" {% if role_group.is_active %}checked{% endif %} >
+                <div class="user-info">
+                    <div class="form-group">
+                        <label for="username">Vai trò</label>
+                        <input type="text" id="username" name="username" readonly value="{{role.name_role}}" required>
+                    </div>
+                </div>
+
+                <div class="permissions-section">
+                    <h3 class="section-title">📋 CẤU HÌNH NHÓM QUYỀN CHO VAI TRÒ</h3>
+                    <ul class="tree" id="permissionTree">
+                        
+                        {% for group in group_data %}
+                        <li class="tree-item">
+                            <div class="tree-content has-children" data-toggle="{{group.group_id}}">
+                                <div class="checkbox-wrapper">
+                                    {% if group.group_id in group.per_group_id and group.group_id not in group.per_group_id %}
+                                        <input type="checkbox" class="custom-checkbox" name="permission_id_{{group.group_id}}" id="{{group.group_id}}" value="{{per.id}}" data-parent="{{group.group_id}}" checked>
+                                    {% elif group.group_id not in group.per_group_id %}
+                                        <input type="checkbox" class="custom-checkbox" name="permission_id_{{group.group_id}}" id="{{group.group_id}}" value="{{per.id}}" data-parent="{{group.group_id}}">
+                                    {% else %}
+                                        <input checked type="checkbox" class="custom-checkbox" name="permission_id_{{group.group_id}}" id="{{group.group_id}}" value="{{per.id}}" data-parent="{{group.group_id}}">
+                                    {% endif %}
+                                    
+                                </div>
+
+                                <label class="permission-label" for="system">📝 {{group.group_name}}</label>
+                            </div>
+                            
+                            <ul class="tree-children" id="{{group.group_id}}-children">
+                                {% for per in group.permission  %}
+                                
+                                <li class="tree-item">
+                                    <div class="tree-content no-children">
+                                        <div class="checkbox-wrapper">
+                                                {% if per.id in group.role_group and per.id not in group.role_group %}
+                                                    <input checked type="checkbox" class="custom-checkbox" name="permission_id_{{group.group_id}}" id="{{group.group_id}}" value="{{per.id}}" data-parent="{{group.group_id}}">
+                                                {% elif per.id not in group.role_group %}
+                                                    <input type="checkbox" class="custom-checkbox" name="permission_id_{{group.group_id}}" id="{{group.group_id}}" value="{{per.id}}" data-parent="{{group.group_id}}">
+                                                {% else %}
+                                                    <input checked type="checkbox" class="custom-checkbox" name="permission_id_{{group.group_id}}" id="{{group.group_id}}" value="{{per.id}}" data-parent="{{group.group_id}}">
+                                                {% endif %}
+
+                                        </div>
+                                        <label class="permission-label" for="system-config">➕ {{per.display_name_permission}} </label>
+                                    </div>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-outline" onclick="selectAll()">Chọn tất cả</button>
+                    
+                    <button type="submit" class="btn btn-primary">💾 Lưu phân quyền</button>
+                </div>
+            </form>
+        </div>
+    {% else %}
+        <div class="right">
+            <h2 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Phân quyền chức năng</h2>
+            {% include "partials/info_user_login.html" %}
+        </div>
+        <div class="form-container">
+            <form id="permissionForm" method="post" href={% url 'phan_quyen_permission' %}>
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create_role_per" >
+                <div class="user-info">
+                    <div class="form-group">
+                        <label for="username">Vai trò</label>
+                        <input type="text" id="username" name="username" readonly value="{{role.name_role}}" required>
+                    </div>
+                </div>
+
+                <div class="permissions-section">
+                    <h3 class="section-title">📋 CẤU HÌNH NHÓM QUYỀN CHO VAI TRÒ</h3>
+                    <ul class="tree" id="permissionTree">
+                        
+                        {% for group in group_data %}
+                        <li class="tree-item">
+                    
+                            <div class="tree-content has-children" data-toggle="{{group.group_id}}">
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" class="custom-checkbox" id="{{group.group_id}}" name="permission_group_id" data-parent="true" value="{{group.group_id}}">
+                                </div>
+                                <label class="permission-label" for="system">📝 {{group.group_name}}</label>
+                            </div>
+                            
+                            <ul class="tree-children" id="{{group.group_id}}-children">
+                                
+                                {% for per in group.permission %}
+                                <li class="tree-item">
+                                    <div class="tree-content no-children">
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" class="custom-checkbox" name="permission_id_{{group.group_id}}" id="{{group.group_id}}" value="{{per.id}}" data-parent="{{group.group_id}}">
+                                        </div>
+                                        <label class="permission-label" for="system-config">➕ {{per.display_name_permission}} </label>
+                                    </div>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-outline" onclick="selectAll()">Chọn tất cả</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearAll()">Bỏ chọn tất cả</button>
+                    <button type="submit" class="btn btn-primary">💾 Lưu phân quyền</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+</main>
+{% endblock %}
+{% block js %}
+<script src="{% static "js/view_tree.js" %}"></script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons"rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <scriptsrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></scriptsrc=>
+    
+    
+    {% comment %} <link rel="stylesheet" href="{% static "css/overlay.css" %}"> {% endcomment %}
+    
+    <link rel="stylesheet" href="{% static "css/siderbars.css" %}">
+    
+    {% load static %}
+    {% block css %} {% endblock%}
+    <title>Admin Page</title>
+</head>
+<body>
+    <div class="container" id="container-create">
+        {% include 'partials/siderbar.html' %}
+
+        {% block content %}
+        
+        {% endblock  %}
+    </div>
+    {% include "partials/overlay_test.html" %}
+    {% if messages %}
+    {% for message in messages %}
+        <script>
+            Swal.fire({
+                text: '{{ message }}',
+                icon: 'info', // Có thể là 'success', 'error', 'warning', 'info', 'question'
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true
+            });
+        </script>
+    {% endfor %}
+{% endif %}
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+{% comment %} <script src="{% static "js/overlay.js" %}"></script> {% endcomment %}
+<script src="{% static "js/message.js" %}"></script>
+<script src="{% static "js/siderbar.js" %}"></script>
+
+{% block js %} {% endblock %}
+</html>

@@ -1,0 +1,110 @@
+{% extends "admin_create.html" %}
+{% load static %}
+{% block css%}
+<link rel="stylesheet" href="{% static "css/admin.css" %}">
+<link rel="stylesheet" href="{%static "css/show_infor_user.css"%}">
+{% endblock%}
+{% block content %}
+<main>
+    <div class="containers">
+        <div class="right">
+            <h2 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Thông tin người dùng</h2>
+            {% include "partials/info_user_login.html" %}
+        </div>
+        <div class="content">
+            <!-- Thông tin người dùng -->
+            <div class="user-info">
+
+                
+                <h2>📋 Thông tin cá nhân</h2>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Họ và tên</div>
+                        <div class="info-value" id="fullName">{{info_user.full_name}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Email</div>
+                        <div class="info-value" id="email">{{info_user.email}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Số điện thoại</div>
+                        <div class="info-value" id="phone">{{info_user.phone}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Chức vụ</div>
+                        <div class="info-value" id="position">{% if info_user.ma_chuc_vu == 1 %}Trưởng phòng{% elif info_user.ma_chuc_vu == 2 %}Phó trưởng phòng{%else%}Công chức{% endif %}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Phòng ban</div>
+                        <div class="info-value" id="department">{{info_user.phong_doi_id.ten_phong_doi}}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Ngày tham gia</div>
+                        <div class="info-value" id="joinDate">{{info_user.created_at}}</div>
+                    </div>
+                    
+                </div>
+                <div class="signature-container">
+                        <div class="signature-display" onclick="changeSignature()" id="signatureDisplay">
+                            <div class="signature-placeholder">
+                                
+                                <svg viewBox="0 0 24 24">
+                                    {% if info_user.image %}
+                                        <img src="{{ info_user.image.url }}" alt="{{ info_user.username }}" style="max-width: 200px;">
+                                    {% else %}
+                                        <img alt="photo" style="max-width: 200px;">
+                                    {% endif %}
+                                    <a href = "{{ts}}"></a>
+                                    <path d="M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z"/>
+                                </svg>
+                                <div>Nhấp để tải lên chữ ký</div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="file" id="signatureInput" accept="image/*" style="display: none;">
+                <button class="btn btn-edit" onclick="toggleEdit()">✏️ Chỉnh sửa thông tin</button>
+
+                <!-- Form chỉnh sửa -->
+                <div class="edit-form" id="editForm">
+                    <div class="form-group">
+                        <label for="editName">Họ và tên:</label>
+                        <input type="text" id="editName" value="Nguyễn Văn Nam">
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email:</label>
+                        <input type="email" id="editEmail" value="nguyen.van.nam@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="editPhone">Số điện thoại:</label>
+                        <input type="tel" id="editPhone" value="0123 456 789">
+                    </div>
+                    <div class="form-group">
+                        <label for="editPosition">Chức vụ:</label>
+                        <input type="text" id="editPosition" value="Nhân viên IT">
+                    </div>
+                    <div class="form-group">
+                        <label for="editDepartment">Phòng ban:</label>
+                        <input type="text" id="editDepartment" value="Công nghệ thông tin">
+                    </div>
+                    <div class="form-group">
+                        <label for="editJoinDate">Ngày tham gia:</label>
+                        <input type="date" id="editJoinDate" value="2023-01-01">
+                    </div>
+                    <div style="display: flex; gap: 10px; justify-content: center;">
+                        <button class="btn btn-save" onclick="saveInfo()">💾 Lưu</button>
+                        <button class="btn btn-clear" onclick="cancelEdit()">❌ Hủy</button>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Chữ ký -->
+        </div>
+        
+    </div>
+</main>
+{% endblock %}
+{% block js %}
+<script src="{% static "js/show_infor_user.js" %}"></script>
+{% endblock%}

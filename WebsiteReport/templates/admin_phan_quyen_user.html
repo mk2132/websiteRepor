@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons"rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="{% static "css/siderbars.css" %}">
+
+    <link rel="stylesheet" href="{% static "css/overlay_test.css" %}">
+    <link rel="stylesheet" href="{% static "css/phieu_pq.css" %}">
+    
+    
+    <title>Admin Page</title>
+</head>
+<body>
+    <div class="container" >
+        {% include 'partials/siderbar.html' %}
+
+        {% block content %}
+        
+        {% endblock  %}
+    </div>
+    
+    <script>
+        {% if messages %}
+            {% for message in messages %}
+                alert('{{ message }}')
+                // Hoặc sử dụng thư viện như SweetAlert, Toastr
+            {% endfor %}
+        {% endif %} 
+    </script>
+</body>
+
+
+<script src="{% static "js/siderbar.js" %}"></script>
+<script src="{% static "js/message.js" %}"></script>
+
+<script src="{% static "js/overlay_test.js" %}"></script>
+<script src="{% static "js/admin_create_user.js" %}"></script>
+
+
+</html>

@@ -1,0 +1,146 @@
+:root {
+    --color-primary: #7380ec;
+}
+.filter-section {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .filter-section input, .filter-section select {
+            width: 20rem;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .filter-section button {
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .filter-section button:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .action-buttons button {
+            padding: 6px 12px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .process-btn { background-color: #28a745; color: white; }
+        .view-btn { background-color: #17a2b8; color: white; }
+        .delete-btn { background-color: #dc3545; color: white; }
+        .process-btn:hover { background-color: #218838; }
+        .view-btn:hover { background-color: #138496; }
+        .delete-btn:hover { background-color: #c82333; }
+        .pagination {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .pagination button {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .pagination button:hover {
+            background-color: #007bff;
+            color: white;
+        }
+        .pagination button.active {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        .pagination button:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .status.pending {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #8b4000;
+        }
+
+        .status.processing {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #4a5568;
+        }
+
+        .status.completed {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            color: #2d5016;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            width: 80%;
+            max-width: 800px;
+            height: 90%;
+            overflow: auto;
+            position: relative;
+        }
+        #pdfViewer {
+            width: 100%;
+            height: 100vh;
+            border: none;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 1px;
+            font-size: 20px;
+            cursor: pointer;
+            color: white;
+            background-color: black;
+            border-radius: 50%;
+            padding: 5px;
+        }

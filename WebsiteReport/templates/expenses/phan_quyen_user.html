@@ -1,0 +1,105 @@
+{% extends "admin_create.html" %}
+{% load static %}
+{% load i18n %}
+{% block content %}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/admin.css" %}">
+<link rel="stylesheet" href="{% static "css/view_phan_quyen_user.css" %}">
+<link rel="stylesheet" href="{% static "css/admin_create_users.css" %}">
+<link rel="stylesheet" href="{% static "css/view_tree.css" %}">
+{% endblock %}
+<main>
+
+    
+    <div class="containers">
+        <div class="right">
+            <h2 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Danh sách người dùng nhóm quyền</h2>
+            {% include "partials/info_user_login.html" %}
+        </div>
+        <div class="form-container">
+                <input type="hidden" name="action" value="create_role_per" {% if role_group.is_active %}checked{% endif %} >
+        
+                
+                <div class="user-info">
+                    <div class="form-group">
+                        <label for="username">Vai trò</label>
+                        <input type="text" id="username" name="username" readonly value="{{role.name_role}}" required>
+                    </div>
+                </div>
+            <div class="action-buttons">
+                <button class="search-trigger" onclick="openSearchOverlay()">
+        ➕ Thêm người dùng
+    </button>
+            </div>
+        
+        <div class="table-container">
+            
+            <table class="user-table" id="userTable">
+                <thead>
+                    <tr>
+                        <th>Tên đăng nhập</th>
+                        <th>Email</th>
+                        <th>Vai trò</th>
+                        <th>Trạng thái</th>
+                        <th>Ngày tạo</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r_u in role_user %}
+                    <tr>
+                        <td>{{r_u.user_id.username}}</td>
+                        <td>{{r_u.user_id.email}}</td>
+                        <td><span class="role admin">{{r_u.role_id.display_name_role}}</span></td>
+                        {% if r_u.user_id.is_active == True %}
+                            <td><span class="status active">Hoạt động</span></td>
+                        {% else %}
+                            <td><span class="status inactive">Không hoạt động</span></td>
+                        {% endif %}
+                        <td>{{r_u.assigned_at|date:"d-m-Y"}}</td>
+                        <td >
+                            <button class="btn btn-delete" type="submit" name = "action" value="{{r_u.user_role_id}}">Xóa</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</main>
+<div class="overlays" id="searchOverlay">
+        <div class="search-container">
+            <div class="search-header">
+                <h2 class="search-title">Thêm người dùng</h2>
+                <button class="close-btn" onclick="closeSearchOverlay()">&times;</button>
+            </div>
+
+            <div class="search-boxs">
+                <input type="text" class="search-input" placeholder="Nhập username người dùng..." id="searchInput">
+                <button class="search-btn" onclick="searchUsers()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="user-results" id="userResults">
+                <div class="no-results">
+                    Nhập từ khóa để tìm kiếm người dùng
+                </div>
+            </div>
+
+            <div class="user-detail" id="userDetail">
+                <!-- Chi tiết người dùng sẽ hiển thị ở đây -->
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block js %}
+<script>
+    window.users = {{ data|safe }};
+    const role = {{phan_quyen_role}};
+</script>
+<script src="{% static "js/search.js" %}"></script>
+{% endblock %}

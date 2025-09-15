@@ -1,0 +1,176 @@
+{% extends "admin_create.html" %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/admin.css" %}">
+<link rel="stylesheet" href="{% static "css/admin_create_users.css" %}">
+
+{% endblock %}
+
+{% block content %}
+<main>
+    <div class="containers">
+        <div class="right">
+            <h2 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Tạo nhóm và danh sách chức năng</h2>
+            {% include "partials/info_user_login.html" %}
+        </div>
+        <div class="tabs-container">
+            <button class="tab-button" onclick="openTab(event, 'Personal1')" data-tab="persona1" id="personal1">
+                <svg class="icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2h2zM8 5a1 1 0 011-1h2a1 1 0 011 1v1H8V5zM8 11a1 1 0 100 2h4a1 1 0 100-2H8z"/>
+                </svg>
+                Tạo nhóm chức năng
+            </button>
+            <button class="tab-button" onclick="openTab(event, 'Personal2')" data-tab="personal2" id="personal2">
+                <svg class="icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                </svg>
+                Tạo danh sách chức năng
+            </button>
+        </div>
+            <!-- Tab tạo tài khoản -->
+        <div class="tab-content" id="Personal1">
+            <div class="info-form">
+                <h3 style="margin-bottom: 20px; color: #495057;">📝 Thêm nhóm chức năng</h3>
+                <form id="personalForm" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="add_nhom_cn_phieu_pq">
+                    <div class="form-row">
+                        {% comment %} <div class="form-group">
+                            <label for="username">Tên nhóm chức năng  *</label>
+                            <input type="text" id="username" name="name_chuc_nang"  placeholder="Nhập tên nhóm chức năng" required>
+                        </div> {% endcomment %}
+                        <div class="form-group">
+                            <label for="password">Tên ứng dụng  *</label>
+                           <select id="ten_ung_dung" name="ten_ung_dung">
+                                <option value="">-- Chọn tên ứng dụng --</option>
+                                <option value="Tờ khai hải quan">Tờ khai hải quan</option>
+                                <option value="Ứng dụng BCTC">Ứng dụng BCTC</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Vị trí công việc  *</label>
+                            <input type="text" id="vi_tri_cv" name="vi_tri_cv"  placeholder="Nhập tên ứng dụng">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">
+                        💾 Lưu Thông Tin 
+                    </button>
+                </form>
+            </div>
+            <div id="personalDisplay">
+                <div class="recent-order">
+                <h2>DANH SÁCH NHÓM CHỨC NĂNG</h2>
+                <form id="userForm" method="post">
+                {% csrf_token %}
+                
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                {% comment %} <th>Tên nhóm chức năng</th> {% endcomment %}
+                                <th>Tên ứng dụng</th>
+                                <th>Vị trí công việc</th>
+                                <th>Ngày tạo</th>
+                                <th>
+                                    <button class="delete" type="submit" name = "action" value="delete_nhom_cn">Xóa</button>
+                                </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for nhom_cn in list_nhom_cn %}
+                            <tr>
+                                <td>{{forloop.counter}}</td>
+                                {% comment %} <td>{{nhom_cn.name_chuc_nang}}</td> {% endcomment %}
+                                <td>{{nhom_cn.ten_ung_dung}}</td>
+                                <td>{{nhom_cn.vi_tri_cv}}</td>
+                                <td>{{nhom_cn.create_at|date:"d-m-Y"}}</td>
+                                <td class="primary">
+                                    <input type="checkbox" id="vehicle2" name="id" value="{{nhom_cn.id}}">   
+                                </td>
+                                <td class="warning">
+                                    <a href="?edit_nhom_cn={{nhom_cn.id}}" class="add-btn" id="addDataBtn">Chỉnh sửa</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <a href="#">Show All</a>
+                </form>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Tab Công Việc -->
+        <div class="tab-content" id="Personal2">
+            <div class="info-form">
+                <h3 style="margin-bottom: 20px; color: #495057;">💼 Tạo danh sách chức năng</h3>
+                <form id="workForm"  method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="send" value="add_chucnang">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ma_phong_ban">Tên chức năng *</label>
+                            <input type="text" id="name_dm_cn" name="name_dm_cn" required placeholder="Nhập vào tên chức năng">
+                        </div>
+                        <div class="form-group">
+                            <label for="position">Nhóm quyền *</label>
+                            <select id="id_chuc_nang" name="id_chuc_nang">
+                                <option value="">-- Chọn nhóm chức năng --</option>
+                                {% for nhom_cn in list_nhom_cn %}
+                                    <option value="{{nhom_cn.id}}">{{nhom_cn.vi_tri_cv}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" name="send" value="add_chucnang">
+                        
+                        💾 Lưu thông tin
+                    </button>
+                </form>
+            </div>
+            <div id="workDisplay">
+                <div class="recent-order">
+                <h2>DANH SÁCH PHÒNG BAN</h2>
+                    <form id="pd_Form" method="post" >
+                        {% csrf_token %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>Tên chức năng</th>
+                                <th>Vị trí công việc</th>
+                                <th>
+                                    <button class="delete" type="submit" name = "action" value="delete_chuc_nang">Xóa</button>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for chuc_nang in list_chuc_nang  %}
+                            <tr>
+                                <td>{{forloop.counter}}</td>
+                                <td>{{chuc_nang.name_dm_cn}}</td>
+                                <td>{{chuc_nang.id_chuc_nang.vi_tri_cv}}</td>
+                                <td class="primary">
+                                    <input type="checkbox" id="vehicle2" name="id_dm_cn" value="{{ chuc_nang.id_dm_cn}}">   
+                                </td>
+                                <td class="warning">
+                                    <a class="add-btn" href="?edit_chuc_nang={{chuc_nang.id_dm_cn}}" id="edditBtn_pd" data-product-id="{{  chuc_nang.id_dm_cn }}">Chỉnh sửa</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <a href="#">Show All</a>
+                </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block js %}
+<script src="{% static "js/admin_create_user.js" %}"></script>
+{% endblock %}

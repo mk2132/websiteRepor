@@ -1,0 +1,5 @@
+1. cơ sở dữ liệu phiếu phân quyền: người tạo, file phân quyền, ngày tạo, tên ứng dụng, phòng ban
+    sau khi tạo file xong -> người dùng sẽ thực hiện chọn ký -> ký xong sẽ hiện button trình ký chọn lãnh đạo
+của phòng để ký
+
+2. thống kê: tổng số phiếu phân quyền, phiêu phân quyền cho từng ứng dụng (thống kế theo tháng và năm)

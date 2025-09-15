@@ -1,0 +1,372 @@
+{% if overlay_edit_pd %}
+<div id="editOverlay" class="overlay" {% if show_overlay %}style="display: block;"{% endif %}>
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h5>Chỉnh sửa thông tin</h5>
+                <button class="close-btn" onclick="closeOverlay()">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <!-- Method 1: Server-side form -->
+                {% if edit_pd %}
+                <form method="post" id="editForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="edit_pd">
+                    <input type="hidden" name="phong_doi_id" value="{{ edit_pd.phong_doi_id }}">
+                    <div class="mb-3">
+                        <label class="form-label">Mã phòng đội:</label>
+                        <input type="text" 
+                            name="ma_phong_doi" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_pd.ma_phong_doi}}"
+                            required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Tên phòng đội:</label>
+                        <input type="text" 
+                            name="ten_phong_doi" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_pd.ten_phong_doi}}"
+                            required>
+                    </div>
+                    {% comment %} <div class="mb-3">
+                        <label class="form-label">Giá:</label>
+                        <input type="number" 
+                            name="price" 
+                            step="0.01" 
+                            class="form-control {% if errors.price %}is-invalid{% endif %}" 
+                            value="{{edit_pd.ten_phong_doi}}"
+                            required>
+                        {% if errors.price %}
+                            <div class="error-message">{{ errors.price }}</div>
+                        {% endif %}
+                    </div>
+                     {% endcomment %}
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" onclick="closeOverlay()">
+                            Hủy
+                        </button>
+                        <button type="submit" class="btn btn-primary" name="action" value="edit_pd">
+                            Cập nhật
+                        </button>
+                    </div>
+                </form>
+                {% endif %}
+{% elif overlay_edit_user %}
+
+<div id="editOverlay" class="overlay" {% if show_overlay %}style="display: block;"{% endif %}>
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h5>Chỉnh sửa thông tin người dùng</h5>
+                <button class="close-btn" onclick="closeOverlay()">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <!-- Method 1: Server-side form -->
+                {% if edit_user %}
+                <form method="post" id="editForm" >
+                    <input type="hidden" name="action" value="edit_user">
+                    <input type="hidden" name="phong_doi_id" value="{{ edit_user.phong_doi_id_id }}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="edit_user">
+                    <input type="hidden" name="user_id" value="{{ edit_user.user.id }}">
+                    <div class="mb-3">
+                        <label class="form-label">Tên đăng nhập:</label>
+                        <input type="text" 
+                            name="username" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_user.username}}"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mật khẩu:</label>
+                        <input type="text" 
+                            name="password_hash" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_user.password_hash}}"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Họ và tên:</label>
+                        <input type="text" 
+                            name="full_name" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_user.full_name|default:''}}"
+                        >
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email:</label>
+                        <input type="text" 
+                            name="email" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_user.email}}"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Phone:</label>
+                        <input type="text" 
+                            name="phone" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_user.phone |default:''}}"
+                            >
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Phòng - Đội:</label>
+                        <select class="form-control form-select" id="phong_doi_id" name="phong_doi_id">
+                            {% for pd in phong_doi_list %}
+                            <option value="{{pd.phong_doi_id}}">{{pd.ten_phong_doi}}</option>
+                            {% endfor %} 
+                            {% for phong_doi in list_phong_doi %}
+                                <option value="{{phong_doi.phong_doi_id}}">{{phong_doi.ten_phong_doi}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Chức vụ:</label>
+                        <select class="form-control form-select" id="ma_chuc_vu" name="ma_chuc_vu">
+                            <option value="{{edit_user.ma_chuc_vu}}">{% if edit_user.ma_chuc_vu == 1 %}Trưởng phòng{% elif edit_user.ma_chuc_vu == 2 %}Phó trưởng phòng{%else%}Công chức{% endif %}</option>
+                            <option value="1">Trưởng phòng</option>
+                            <option value="2">Phó trưởng phòng</option>
+                            <option value="3">Công chức</option>
+                        </select>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" onclick="closeOverlay()">
+                            Hủy
+                        </button>
+                        <button type="submit" class="btn btn-primary" name="action" value="edit_user">
+                            Cập nhật
+                        </button>
+                    </div>
+                </form>
+                {% endif %}
+
+{% elif overlay_edit_role %}
+
+<div id="editOverlay" class="overlay" {% if show_overlay %}style="display: block;"{% endif %}>
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h5>Chỉnh sửa vai trò người dùng</h5>
+                <button class="close-btn" onclick="closeOverlay()">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <!-- Method 1: Server-side form -->
+                {% if edit_role %}
+                <form method="post" id="editForm" >
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="edit_role">
+                    <input type="hidden" name="user_id" value="{{ edit_role.id }}">
+                    <div class="mb-3">
+                        <label class="form-label">Tên viết tắt vai trò người dùng:</label>
+                        <input type="text" 
+                            name="name_role" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_role.name_role}}"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tên chi tiết vai trò người dùng:</label>
+                        <input type="text" 
+                            name="display_name_role" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_role.display_name_role}}"
+                            required>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" onclick="closeOverlay()">
+                            Hủy
+                        </button>
+                        <button type="submit" class="btn btn-primary" name="action" value="edit_role">
+                            Cập nhật
+                        </button>
+                    </div>
+                </form>
+                {% endif %}
+{% elif overlay_edit_permission %}
+<div id="editOverlay" class="overlay" {% if show_overlay %}style="display: block;"{% endif %}>
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h5>Chỉnh sửa chi tiết quyền</h5>
+                <button class="close-btn" onclick="closeOverlay()">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <!-- Method 1: Server-side form -->
+                {% if edit_permission %}
+                <form method="post" id="editForm" >
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="edit_permission">
+                    <input type="hidden" name="id" value="{{ edit_permission.id }}">
+                    <div class="mb-3">
+                        <label class="form-label">Tên nhóm quyền:</label>
+                        <input type="text" 
+                            name="name_permission" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_permission.name_permission}}"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Thông tin chi tiết nhóm quyền:</label>
+                        <input type="text" 
+                            name="display_name_permission" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_permission.display_name_permission}}"
+                            required>
+
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nhóm quyền:</label>
+                        <select class="form-control form-select" id="permission_group_id" name="permission_group_id">
+                            {% for list_permission in list_permission_group_select %}
+                            <option value="{{list_permission.permission_group_id}}">{{list_permission.permission_group_display_name}}</option>
+                            {% endfor %} 
+                            {% for permission_group in list_permission_group %}
+                                <option value="{{permission_group.permission_group_id}}">{{permission_group.permission_group_display_name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" onclick="closeOverlay()">
+                            Hủy
+                        </button>
+                        <button type="submit" class="btn btn-primary" name="action" value="edit_permission">
+                            Cập nhật
+                        </button>
+                    </div>
+                </form>
+                {% endif %}
+
+{% elif overlay_edit_permission_group %}
+<div id="editOverlay" class="overlay" {% if show_overlay %}style="display: block;"{% endif %}>
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h5>Chỉnh sửa nhóm quyền</h5>
+                <button class="close-btn" onclick="closeOverlay()">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <!-- Method 1: Server-side form -->
+                {% if edit_permission_group %}
+                <form method="post" id="editForm" >
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="edit_permission_group">
+                    <input type="hidden" name="id" value="{{ edit_permission_group.permission_group_id }}">
+                    <div class="mb-3">
+                        <label class="form-label">Tên viết tắt nhóm quyền:</label>
+                        <input type="text" 
+                            name="permission_group_name" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_permission_group.permission_group_name}}"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tên nhóm quyền:</label>
+                        <input type="text" 
+                            name="permission_group_display_name" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_permission_group.permission_group_display_name}}"
+                            required>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" onclick="closeOverlay()">
+                            Hủy
+                        </button>
+                        <button type="submit" class="btn btn-primary" name="action" value="edit_permission_group">
+                            Cập nhật
+                        </button>
+                    </div>
+                </form>
+                {% endif %}
+
+{% elif overlay_edit_nhom_cn %}
+<div id="editOverlay" class="overlay" {% if show_overlay %}style="display: block;"{% endif %}>
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h5>Chỉnh sửa nhóm chức năng</h5>
+                <button class="close-btn" onclick="closeOverlay()">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <!-- Method 1: Server-side form -->
+                {% if edit_nhom_cn %}
+                <form method="post" id="editForm" >
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="edit_nhom_cn">
+                    <input type="hidden" name="id" value="{{ edit_nhom_cn.id }}">
+                    {% comment %} <div class="mb-3">
+                        <label class="form-label">Tên nhóm vai trò:</label>
+                        <input type="text" 
+                            name="name_chuc_nang" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_nhom_cn.name_chuc_nang}}"
+                            required>
+                    </div> {% endcomment %}
+                    <div class="mb-3">
+                        <label class="form-label">Tên ứng dụng:</label>
+                        <select class="form-control form-select" id="ten_ung_dung" name="ten_ung_dung">
+                            <option value="{{edit_nhom_cn.ten_ung_dung}}">{{edit_nhom_cn.ten_ung_dung}}</option>
+                            <option value="Tờ khai hải quan">Tờ khai hải quan</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Vị trí công việc:</label>
+                        <input type="text" 
+                            name="vi_tri_cv" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_nhom_cn.vi_tri_cv}}"
+                        >
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" onclick="closeOverlay()">
+                            Hủy
+                        </button>
+                        <button type="submit" class="btn btn-primary" name="action" value="edit_nhom_cn">
+                            Cập nhật
+                        </button>
+                    </div>
+                </form>
+                {% endif %}
+
+{% elif overlay_edit_chuc_nang %}
+<div id="editOverlay" class="overlay" {% if show_overlay %}style="display: block;"{% endif %}>
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h5>Chỉnh sửa nhóm chức năng</h5>
+                <button class="close-btn" onclick="closeOverlay()">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <!-- Method 1: Server-side form -->
+                {% if edit_chuc_nang %}
+                <form method="post" id="editForm" >
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="edit_nhom_cn">
+                    <input type="hidden" name="id_dm_cn" value="{{ edit_chuc_nang.id_dm_cn }}">
+                    <div class="mb-3">
+                        <label class="form-label">Tên chức năng:</label>
+                        <input type="text" 
+                            name="name_dm_cn" 
+                            class="form-control {% if errors.name %}is-invalid{% endif %}" 
+                            value="{{edit_chuc_nang.name_dm_cn}}"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Vị trí công việc:</label>
+                        <select class="form-control form-select" id="id_chuc_nang" name="id_chuc_nang">
+                            {% for list_chuc_nang in list_chuc_nang_select %}
+                            <option value="{{list_chuc_nang.id}}">{{list_chuc_nang.vi_tri_cv}}</option>
+                            {% endfor %} 
+                            {% for nhom_cn in list_nhom_cn %}
+                                <option value="{{nhom_cn.id_chuc_nang}}">{{nhom_cn.vi_tri_cv}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" onclick="closeOverlay()">
+                            Hủy
+                        </button>
+                        <button type="submit" class="btn btn-primary" name="action" value="edit_chuc_nang">
+                            Cập nhật
+                        </button>
+                    </div>
+                </form>
+                {% endif %}
+{% endif %}
+

@@ -1,0 +1,217 @@
+
+{% extends "admin_create.html" %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/admin.css" %}">
+<link rel="stylesheet" href="{% static "css/admin_create_users.css" %}">
+<link rel="stylesheet" href="{% static "css/overlay_test.css" %}">
+{% endblock %}
+
+{% block content %}
+<main>
+        <div class="container" id="container">
+            
+        <div class="right">
+            <h2 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">TẠO TÀI KHOẢN NGƯỜI DÙNG</h2>
+            {% include "partials/info_user_login.html" %}
+        </div>
+        <div class="tabs-container">
+            
+            <button class="tab-button" onclick="openTab(event, 'Personal1')" data-tab="persona1" id="personal1">
+                <svg class="icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                </svg>
+                Tạo tài khoản người dùng
+            </button>
+            <button class="tab-button" onclick="openTab(event, 'Personal2')" data-tab="personal2" id="personal2">
+                <svg class="icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2h2zM8 5a1 1 0 011-1h2a1 1 0 011 1v1H8V5zM8 11a1 1 0 100 2h4a1 1 0 100-2H8z"/>
+                </svg>
+                Phòng đội
+            </button>
+            
+        </div>
+            <!-- Tab tạo tài khoản -->
+        <div class="tab-content " id="Personal1">
+            <div class="info-form">
+                <h3 style="margin-bottom: 20px; color: #495057;">📝 Thêm tài khoản</h3>
+                <form id="personalForm" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="add_user">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="username">Tên đăng nhập *</label>
+                            <input type="text" id="username"  name="username" value="{{value.username}}" placeholder="Nhập tên đăng nhập" required autocomplete="new-username">
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Mật khẩu *</label>
+                            <input type="password" id="password_hash" name="password_hash" value="{{value.password_hash}}" placeholder="Nhập mật khẩu" autocomplete="new-password">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullname">Họ và tên</label>
+                            <input type="text" id="full_name" name="full_name" value="{{value.full_name}}" placeholder="Nhập họ tên">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" value="{{value.email}}"  placeholder="Nhập vào email: abc@gdt.gov.vn" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Số điện thoại</label>
+                            <input type="text" id="phone" name="phone" value="{{value.phone}}"  placeholder="Nhập số điện thoại">
+                        </div>
+                        <div class="form-group">
+                            <label for="option_pd">Phòng - Đội</label>
+                            <select id="phong_doi_id" name="phong_doi_id" required>
+                                <option value="">-- Chọn phòng đội --</option>
+                                {% for phong_doi in list_phong_doi %}
+                                <option value="{{phong_doi.phong_doi_id}}">{{phong_doi.ten_phong_doi}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="option_pd">Chức vụ</label>
+                            <select id="ma_chuc_vu" name="ma_chuc_vu" required>
+                                <option value="">-- Chọn chức vụ --</option>
+                                <option value="1">Trưởng phòng</option>
+                                <option value="2">Phó trưởng phòng</option>
+                                <option value="3">Công chức</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="image">Chọn hình ảnh chữ ký</label>
+                            <input type="file" id="image" name="image" value ="{{valueImg.image}}"accept="image/jpeg,image/png,image/gif" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" name="action" value="add_user">
+                        💾 Lưu Thông Tin tài khoản
+                    </button>
+                </form>
+            </div>
+            <div id="personalDisplay">
+                <div class="recent-order">
+                <h2>DANH SÁCH NGƯỜI DÙNG</h2>
+                <form id="userForm" method="post">
+                {% csrf_token %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>Tên đăng nhập</th>
+                                <th>Phòng - Đội</th>
+                                <th>Chức vụ</th>
+                                <th>Ngày tạo</th>
+                                <th>Người tạo</th>
+                                <th>
+                                    <button class="delete" type="submit" name = "action" value="delete_user">Xóa</button>
+                                </th>
+                                <th>
+                                    <button class="khoa_tk" type="submit" name = "action" value="khoa_tk">Khóa/Mở</button>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in list_user %}
+                            <tr>
+                                <td>{{forloop.counter}}</td>
+                                <td>{{user.username}}</td>
+                                <td>{{user.phong_doi_id.ten_phong_doi}}</td>
+                                <td>{% if user.ma_chuc_vu == 1 %}Trưởng phòng{% elif user.ma_chuc_vu == 2 %}Phó trưởng phòng{%else%}Công chức{% endif %}</td>
+                                <td>{{user.created_at|date:"d-m-Y"}}</td>
+                                <td>{{user.create_by|default:""}}</td>
+                                <td class="primary ">
+                                    <input type="checkbox"  name="select_user" value="{{user.user_id}}">   
+                                </td>
+                                <td class="primary">
+                                    <input type="checkbox"  name="khoa_user" value="{{user.user_id}}">   
+                                </td>
+                                <td class="warning">
+                                    <a href="?edit_user={{user.user_id}}" class="add-btn" id="addDataBtn">Chỉnh sửa</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <a href="/show_data?data=data_user">Show All</a>
+                </form>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Tab Công Việc -->
+        <div class="tab-content " id="Personal2">
+            <div class="info-form">
+                <h3 style="margin-bottom: 20px; color: #495057;">💼 Tạo phòng ban</h3>
+                <form id="workForm" action="{% url 'create_pd_role' %} " method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="send" value="add_pd">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ma_phong_ban">Mã phòng đội *</label>
+                            <input type="text" id="ma_phong_doi" name="ma_phong_doi" value="{{value.ma_phong_doi}}" required placeholder="VD: DLRR, QLDN1">
+                        </div>
+                        <div class="form-group">
+                            <label for="position">Tên phòng đội *</label>
+                            <input type="text" id="ten_phong_doi" name="ten_phong_doi" value="{{value.ten_phong_doi}}" placeholder="Nhập vào tên phòng đội" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" name="send" value="add_pd">
+                        
+                        💾 Lưu thông tin phòng ban
+                    </button>
+                </form>
+            </div>
+            <div id="workDisplay">
+                <div class="recent-order">
+                <h2>DANH SÁCH PHÒNG BAN</h2>
+                    <form id="pd_Form" method="post" >
+                        {% csrf_token %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>Mã phòng đội</th>
+                                <th>Tên phòng đội</th>
+                                <th>
+                                    <button class="delete" type="submit" name = "action" value="delete_pd">Xóa</button>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for phong_doi in list_phong_doi  %}
+                            <tr>
+                                <td>{{forloop.counter}}</td>
+                                <td>{{phong_doi.ma_phong_doi}}</td>
+                                <td>{{phong_doi.ten_phong_doi}}</td>
+                                <td class="primary">
+                                    <input type="checkbox"  name="select_phong_doi_id" value="{{ phong_doi.phong_doi_id}}">   
+                                </td>
+                                <td class="warning">
+                                    <a class="add-btn" href="?edit_pd={{ phong_doi.phong_doi_id}}" id="edditBtn_pd" data-product-id="{{ phong_doi.phong_doi_id }}">Chỉnh sửa</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <a href="/show_data?data=data_phong_doi">Show All</a>
+                </form>
+                </div>
+            </div>
+        </div>
+</main>
+        <!------------------------END OF MAIN-------------------------->
+
+    <!-- Overlay Form -->
+    
+{% endblock  %}
+{% block js %}
+<link rel="stylesheet" href="{% static "js/message.js" %}">
+<script src="{% static "js/admin_create_user.js" %}"></script>
+<script src="{% static "js/overlay_test.js" %}"></script>
+{% endblock %}

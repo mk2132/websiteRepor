@@ -1,0 +1,125 @@
+{% extends "create_phieu_pq.html" %}
+{% load static %}
+
+{% block content %}
+<main>
+    <div class="containers">
+        <div class="right">
+            <h2 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Tạo phiếu phân quyền tờ khai hải quan</h2>
+            {% include "partials/info_user_login.html" %}
+        </div>
+        <div class="container_phieu_pq">
+        <div class="content">
+            <form method = "POST" >
+            {% csrf_token %}
+            <input name="create" value="create_pq_tk_hq" type="hidden" />
+            <div class="form-row">
+                {% for user in filter_user %}
+                        <div class="form-group">
+                            <label for="username">Họ và tên  *</label>
+                            <input type="text" id="full_name" name="full_name" value="{{user.full_name}}" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Đơn vị công tác *</label>
+                            <input type="text" id="phong_doi_id" name="phong_doi_id" value="{{user.phong_doi_id.ten_phong_doi}}" readonly required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="username">Địa chỉ thư điện tử  *</label>
+                            <input type="text" id="email" name="email" value="{{user.email}}" readonly required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Điện thoại liên hệ  *</label>
+                            <input type="text" id="phone" name="phone" value="{{user.phone}}" readonly required>
+                        </div>
+                {% endfor %}
+                        <div class="form-group">
+                            <label for="password">Tên ứng dụng  *</label>
+                            <input type="text" id="vi_tri_cv" name="ten_ungdung" value="Tra cứu tờ khai hải quan" readonly required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="option-select_dn">⚙️ Chọn loại đề nghị:</label>
+                        <select id="option-select_dn" name="select_dn" required>
+                            <option value="">-- Chọn một tùy chọn --</option>
+                            <option value="1">Cấp mới tài khoản</option>
+                            <option value="2">Thay đổi quyền sử dụng</option>
+                            <option value="3">Khôi phục tài khoản</option>
+                            <option value="4">Khóa tài khoản tạm thời</option>
+                            <option value="5">Khóa tài khoản vĩnh viễn</option>
+                        </select>
+                    </div>
+            <!-- Input option để lựa chọn -->
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="option-select">⚙️ Chọn tùy chọn:</label>
+                    <select id="option-select">
+                        <option  value="">-- Chọn một tùy chọn --</option>
+                        <option value="option2">Tự chọn nhóm quyền muốn phân</option>
+                        <option value="option1">Gợi ý chọn nhóm quyền</option>
+                    </select>
+                </div>
+                <!-- Hai nút option -->
+                <div class="option-buttons">
+                    <button class="option-btn" id="btn-option2">👥 Tự chọn nhóm quyền muốn phân </button>
+                    <button class="option-btn" id="btn-option1">📊 Gợi ý chọn nhóm quyền</button>
+                </div>
+            </div>
+
+            <!-- Giao diện option 1 -->
+            <div class="interface-panel" id="panel-option1">
+                <h2>File gợi ý</h2>
+            </div>
+
+            <!-- Giao diện option CHON NHOM QUYEN CO SAN -->
+            <div class="interface-panel" id="panel-option2">
+                
+                <div class="form-container">
+        
+                    <div class="permissions-section">
+                        <ul class="tree" id="permissionTree">
+                            
+                            {% for group in group_data %}
+                            <li class="tree-item">
+                                
+                                <div class="tree-content has-children" data-toggle="{{group.nhom_cn}}">
+                                    <div class="checkbox-wrapper">
+                                        <input type="checkbox" class="custom-checkbox" id="{{group.nhom_cn}}" name="permission_group_id" data-parent="true" value="{{group.vi_tri_cv}}">
+                                    </div>
+                                    <label class="permission-label" for="system">📝 {{group.vi_tri_cv}}</label>
+                                </div>
+                                
+                                <ul class="tree-children" id="{{group.nhom_cn}}-children">
+                                    
+                                    {% for chuc_nang in group.chuc_nang %}
+                                    <li class="tree-item">
+                                        <div class="tree-content no-children">
+                                            <div class="checkbox-wrapper">
+                                                <input type="checkbox" class="custom-checkbox" name="chuc_nang" id="{{group.nhom_cn}}" value="{{chuc_nang.name_dm_cn}}" data-parent="{{group.nhom_cn}}">
+                                            </div>
+                                            <label class="permission-label" for="system-config">➕ {{chuc_nang.name_dm_cn}} </label>
+                                        </div>
+                                    </li>
+                                    {% endfor %}
+                                </ul>                          
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">💾 Lưu phân quyền</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+            <!-- List tree dạng option -->
+            
+        </div>
+    </div>
+    </div>
+    </div>
+</main>
+{% endblock %}

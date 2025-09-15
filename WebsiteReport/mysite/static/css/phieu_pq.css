@@ -1,0 +1,315 @@
+
+        .container_phieu_pq {
+            max-width: auto;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+
+        .content {
+            padding: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .option-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .option-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .option-btn.active {
+            background: #667eea;
+            color: white;
+            pointer-events: none;
+        }
+
+        .interface-panel {
+            display: none;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .interface-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .interface-panel h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .tree-container {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .tree-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 8px 16px;
+            border: 1px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .tree-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tree-item {
+            margin: 8px 0;
+            position: relative;
+        }
+
+        .tree-node {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-radius: 6px;
+            transition: background 0.3s ease;
+        }
+
+        .tree-node:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .tree-checkbox, .tree-radio {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .tree-checkbox {
+            accent-color: #667eea;
+        }
+
+        .tree-radio {
+            accent-color: #28a745;
+        }
+
+        .tree-item.parent .tree-node {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .tree-item.child {
+            margin-left: 30px;
+        }
+
+        .tree-item.child .tree-node {
+            color: #666;
+        }
+
+        .tree-item.grandchild {
+            margin-left: 60px;
+        }
+
+        .tree-item.grandchild .tree-node {
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .tree-toggle {
+            cursor: pointer;
+            user-select: none;
+            padding: 0 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tree-label {
+            cursor: pointer;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .tree-label:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .tree-children {
+            display: none;
+            margin-top: 5px;
+        }
+
+        .tree-children.expanded {
+            display: block;
+        }
+
+        .expand-icon {
+            display: inline-block;
+            font-weight: bold;
+            color: #667eea;
+            transition: transform 0.3s ease;
+            width: 16px;
+            text-align: center;
+        }
+
+        .expand-icon.expanded {
+            transform: rotate(90deg);
+        }
+
+        .member-count {
+            font-size: 0.85em;
+            color: #999;
+            font-weight: normal;
+        }
+
+        .selection-summary {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+
+        .selection-summary h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .selected-item {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin: 2px;
+            font-size: 0.9em;
+        }
+
+        .no-selection {
+            color: #999;
+            font-style: italic;
+            margin: 0;
+        }
+
+        .indeterminate-checkbox {
+            opacity: 0.6;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .card h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .status-active {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #f57c00;
+        }

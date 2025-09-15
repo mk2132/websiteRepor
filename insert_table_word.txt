@@ -1,0 +1,67 @@
+from docx import Document
+from docx.shared import Inches, Pt
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml.ns import qn
+from docx.shared import RGBColor
+
+# Dữ liệu mẫu từ checkbox (có thể thay bằng dữ liệu từ GUI hoặc file)
+checkbox_data = [
+    {"item": "Táo", "selected": True},
+    {"item": "Chuối", "selected": False},
+    {"item": "Cam", "selected": True},
+    {"item": "Nho", "selected": True},
+    {"item": "Xoài", "selected": False},
+    {"item": "Dưa hấu", "selected": True}  # Thêm mục để minh họa số hàng tăng
+]
+
+# Lọc các mục được chọn
+selected_items = [item["item"] for item in checkbox_data if item["selected"]]
+
+# Tạo tài liệu Word mới
+doc = Document()
+
+# Thêm tiêu đề
+title = doc.add_heading('Bảng Dữ Liệu Checkbox', level=1)
+title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+# Tạo bảng với 3 cột: STT, Mục, Trạng thái
+table = doc.add_table(rows=1, cols=3)  # Bắt đầu với 1 hàng (tiêu đề)
+table.style = 'Table Grid'
+table.autofit = True
+
+# Thêm tiêu đề cho bảng
+hdr_cells = table.rows[0].cells
+hdr_cells[0].text = 'STT'
+hdr_cells[1].text = 'Mục'
+hdr_cells[2].text = 'Trạng thái'
+
+# Định dạng tiêu đề bảng
+for cell in hdr_cells:
+    cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run = cell.paragraphs[0].runs[0]
+    run.font.bold = True
+    run.font.size = Pt(12)
+    run.font.color.rgb = RGBColor(0, 0, 0)
+    run.font.name = 'Arial'
+    run._element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial')
+
+# Thêm dữ liệu vào bảng, số hàng tự động tăng theo selected_items
+for index, item in enumerate(selected_items, start=1):
+    row_cells = table.add_row().cells  # Thêm hàng mới
+    row_cells[0].text = str(index)
+    row_cells[1].text = item
+    row_cells[2].text = 'Đã chọn'
+    
+    # Định dạng nội dung
+    for cell in row_cells:
+        cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run = cell.paragraphs[0].runs[0]
+        run.font.size = Pt(11)
+        run.font.name = 'Arial'
+        run._element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial')
+
+# Thêm một đoạn văn bản thông báo số hàng
+doc.add_paragraph(f'Tổng số hàng được thêm: {len(selected_items)}')
+
+# Lưu tài liệu
+doc.save('dynamic_checkbox_table.docx')

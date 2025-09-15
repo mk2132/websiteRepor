@@ -1,0 +1,103 @@
+{% load static %}
+    <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    <span>Dashboard</span>
+                </div>
+                <button class="toggle-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item has-submenu">
+                    <a href="{% url 'home' %}" id="someId" class="nav-link active" onclick="setActive(this)">
+                        <i class="fas fa-home"></i>
+                        <span class="nav-text">Trang chủ</span>
+                    </a>
+                    
+                </li>
+                <li class="nav-item has-submenu">
+                    <a href="" class="nav-link" onclick="setActive(this)">
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="nav-text">Quản lý người dùng và quyền</span>
+                        <i class="fas fa-chevron-right nav-arrow"></i>
+                    </a>
+                    <div class="submenu">
+                        <a href="{% url 'create_pd_role' %}" class="submenu-item" onclick="setActiveSubmenu(this) ">Tạo phòng đội và người dùng</a>
+                        <a href="{% url 'role_permission' %}" class="submenu-item" onclick="setActiveSubmenu(this);setActive(this.parentElement.querySelector('.nav-link'));">Tạo nhóm quyền và chi tiết quyền</a>
+                        <!-- <a href="{% url 'phan_quyen_permission' %}" class="submenu-item" onclick="setActiveSubmenu(this)">Phân quyền người dùng</a> -->
+                        <a href="{% url 'show_infor_user' %}" class="submenu-item" onclick="setActiveSubmenu(this) ">Thông tin người dùng</a>
+                    </div>
+                </li>
+               <li class="nav-item has-submenu">
+                    <a href="" class="nav-link" onclick="setActive(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-text">Phiếu phân quyền </span>
+                        <i class="fas fa-chevron-right nav-arrow"></i>
+                    </a>
+                    <div class="submenu">
+                        <a href="{% url 'create_nhom_ds_cn' %}" class="submenu-item" onclick="setActiveSubmenu(this)">Tạo nhóm và danh sách chức năng</a>
+                        <a href="{% url 'phan_quyen_tk_hq' %}" class="submenu-item" onclick="setActiveSubmenu(this)">Phiếu phân quyền tờ khai hải quan</a>
+                    </div>
+                </li>
+                <li class="nav-item has-submenu">
+                    <a href="" class="nav-link" onclick="setActive(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-text">Hiển thị phiếu phân quyền </span>
+                        <i class="fas fa-chevron-right nav-arrow"></i>
+                    </a>
+                    <div class="submenu">
+                        <a href="{% url 'show_phieu_pq' %}" class="submenu-item" onclick="setActiveSubmenu(this)">Phiếu phân quyền đã tạo</a>
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Thống kế phiếu phân quyền</a>
+                    </div>
+                </li>
+                {% comment %}
+                <li class="nav-item has-submenu">
+                    <a href="#" class="nav-link" onclick="setActive(this)">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="nav-text">Đơn hàng</span>
+                        <i class="fas fa-chevron-right nav-arrow"></i>
+                    </a>
+                    <div class="submenu">
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Tất cả đơn hàng</a>
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Đang xử lý</a>
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Đã giao</a>
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Đã hủy</a>
+                    </div>
+                </li>
+                <li class="nav-item has-submenu">
+                    <a href="#" class="nav-link" onclick="setActive(this)">
+                        <i class="fas fa-box"></i>
+                        <span class="nav-text">Sản phẩm</span>
+                        <i class="fas fa-chevron-right nav-arrow"></i>
+                    </a>
+                    <div class="submenu">
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Danh sách</a>
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Thêm sản phẩm</a>
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Danh mục</a>
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Kho hàng</a>
+                    </div>
+                </li>
+                <li class="nav-item has-submenu">
+                    <a href="#" class="nav-link" onclick="setActive(this)">
+                        <i class="fas fa-cog"></i>
+                        <span class="nav-text">Cài đặt</span>
+                        <i class="fas fa-chevron-right nav-arrow"></i>
+                    </a>
+                    <div class="submenu">
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Cài đặt chung</a>
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Thanh toán</a>
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Vận chuyển</a>
+                        <a href="#" class="submenu-item" onclick="setActiveSubmenu(this)">Email</a>
+                    </div>
+                </li> {% endcomment %}
+                <li class="nav-item">
+                    <a href="{% url 'logout' %}" class="nav-link" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-text">Đăng xuất</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>

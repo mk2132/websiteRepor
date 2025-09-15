@@ -1,0 +1,63 @@
+{% extends "admin_create.html" %}
+{% load static%}
+{% block css %}
+<link rel="stylesheet" href="{% static "css/admin.css" %}">
+<link rel="stylesheet" href="{% static "css/show_phieu_pq.css" %}">
+<link rel="stylesheet" href="{% static "css/admin_create_users.css" %}">
+{% endblock %}
+{% block content %}
+<main>
+    <div class="containers">
+        <div class="right">
+            <h2 style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Thông tin người dùng</h2>
+            {% include "partials/info_user_login.html" %}
+        </div>
+        <div class="filter-section">
+            <input type="text" id="searchInput" placeholder="Tìm kiếm theo tên hoặc mã số thuế...">
+            <select id="departmentFilter">
+                <option value="">Tất cả phòng ban</option>
+                <option value="Phòng Kế toán">Phòng Kế toán</option>
+                <option value="Phòng Hành chính">Phòng Hành chính</option>
+                <option value="Phòng Thuế">Phòng Thuế</option>
+            </select>
+            <select id="statusFilter">
+                <option value="">Tất cả trạng thái</option>
+                <option value="Đã nộp">Đã nộp</option>
+                <option value="Chưa nộp">Chưa nộp</option>
+                <option value="Đang xử lý">Đang xử lý</option>
+            </select>
+            <button onclick="filterTable(1)">Tìm kiếm</button>
+        </div>
+        <table id="taxpayerTable">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Tên ứng dụng</th>
+                    {% comment %} <th>Phòng ban</th> {% endcomment %}
+                    <th>Ngày tạo</th>
+                    <th>Tạo bởi</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Dữ liệu sẽ được thêm bằng JavaScript -->
+            </tbody>
+        </table>
+            <div id="pdfModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn" onclick="closeModal()">&times;</span>
+                    <iframe id="pdfViewer" src=""></iframe>
+                </div>
+            </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block js %}
+<script>
+    const url = new URL(window.location.href);
+    const list_pq = {{ data_phieu_pq|safe }} ;
+</script>
+<script src="{% static "js/show_phieu_pq.js" %}"></script>
+{% endblock %}
